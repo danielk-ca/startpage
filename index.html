@@ -546,14 +546,14 @@
             text-decoration: underline;
         }
 
-        .bing-settings-header, .yandex-settings-header {
+        .bing-settings-header, .yandex-settings-header, .brave-settings-header, .duckduckgo-settings-header, .kagi-settings-header {
             display: flex;
             justify-content: center;
             gap: 20px;
             margin-bottom: 16px;
             padding-bottom: 16px;
         }
-        .bing-settings-header a, .yandex-settings-header a {
+        .bing-settings-header a, .yandex-settings-header a, .brave-settings-header a, .duckduckgo-settings-header a, .kagi-settings-header a {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -803,7 +803,7 @@
 
                 <div class="bing-settings-header">
                     <a href="https://www.bing.com/account?adlt_set=off&cc=us" target="_blank">
-                        <img src="images/safesearchregion.png" style="height:26px;">
+                        <img src="images/settings.png" style="height:26px;">
                     </a>
                 </div>
 
@@ -847,10 +847,7 @@
             <div class="details-info">
                 <div class="yandex-settings-header">
                     <a href="https://yandex.com/tune/search" target="_blank">
-                        <img src="images/safesearch.png" style="height:26px;">
-                    </a>
-                    <a href="https://yandex.com/tune/geo/" target="_blank">
-                        <img src="images/region.png" style="height:26px;">
+                        <img src="images/settings.png" style="height:26px;">
                     </a>
                 </div>
                 <div class="options-container">
@@ -876,8 +873,63 @@
             </div>
         </details>
 
-        <!-- Baidu Section -->
+        <!-- Brave Section -->
         <details id="section5" class="hidden">
+            <summary>
+                <img src="images/brave.png" style="height:26px;" alt="Brave">
+            </summary>
+            <div class="details-info">
+                <div class="brave-settings-header">
+                    <a href="https://search.brave.com/settings" target="_blank">
+                        <img src="images/settings.png" style="height:26px;">
+                    </a>
+                </div>
+                <div class="links-section" id="braveLinksSection"></div>
+            </div>
+        </details>
+
+        <!-- DuckDuckGo Section -->
+        <details id="section6" class="hidden">
+            <summary>
+                <img src="images/duckduckgo.png" style="height:26px;" alt="DuckDuckGo">
+            </summary>
+            <div class="details-info">
+                <div class="duckduckgo-settings-header">
+                    <a href="https://duckduckgo.com/settings" target="_blank">
+                        <img src="images/settings.png" style="height:26px;">
+                    </a>
+                </div>
+                <div class="links-section" id="duckduckgoLinksSection"></div>
+            </div>
+        </details>
+
+        <!-- Kagi Section -->
+        <details id="section7" class="hidden">
+            <summary>
+                <img src="images/kagi.png" style="height:26px;" alt="Kagi">
+            </summary>
+            <div class="details-info">
+                <div class="kagi-settings-header">
+                    <a href="https://kagi.com/settings/search" target="_blank">
+                        <img src="images/settings.png" style="height:26px;">
+                    </a>
+                </div>
+                <div class="links-section" id="kagiLinksSection"></div>
+            </div>
+        </details>
+
+        <!-- Wikipedia Section -->
+        <details id="section8" class="hidden">
+            <summary>
+                <img src="images/wikipedia.png" style="height:26px;" alt="Wikipedia">
+            </summary>
+            <div class="details-info">
+                <div class="links-section" id="wikipediaLinksSection"></div>
+            </div>
+        </details>
+
+        <!-- Baidu Section -->
+        <details id="section9" class="hidden">
             <summary>
                 <img src="images/baidu.png" style="height:26px;" alt="Baidu">
             </summary>
@@ -885,7 +937,6 @@
                 <div class="links-section" id="baiduLinksSection"></div>
             </div>
         </details>
-    </div>
 
     <div class="container">
         <!-- News Section -->
@@ -920,6 +971,10 @@
         const section3 = document.getElementById('section3');
         const section4 = document.getElementById('section4');
         const section5 = document.getElementById('section5');
+        const section6 = document.getElementById('section6');
+        const section7 = document.getElementById('section7');
+        const section8 = document.getElementById('section8');
+        const section9 = document.getElementById('section9');
 
         let state = {
             geo: 'Off',
@@ -940,7 +995,7 @@
             if (e.key === 'Enter') performSearch();
         });
 
-        [section1, section2, section3, section4, section5].forEach(detail => {
+        [section1, section2, section3, section4, section5, section6, section7, section8, section9].forEach(detail => {
             detail.addEventListener('toggle', (e) => {
                 if (e.target.open) {
                     if (openDetails && openDetails !== e.target) {
@@ -959,11 +1014,19 @@
             section3.classList.add('hidden');
             section4.classList.add('hidden');
             section5.classList.add('hidden');
+            section6.classList.add('hidden');
+            section7.classList.add('hidden');
+            section8.classList.add('hidden');
+            section9.classList.add('hidden');
             section1.open = false;
             section2.open = false;
             section3.open = false;
             section4.open = false;
             section5.open = false;
+            section6.open = false;
+            section7.open = false;
+            section8.open = false;
+            section9.open = false;
             
             // Reset Google settings
             document.getElementById('location').value = 'Off';
@@ -1003,11 +1066,19 @@
                 section3.classList.remove('hidden');
                 section4.classList.remove('hidden');
                 section5.classList.remove('hidden');
+                section6.classList.remove('hidden');
+                section7.classList.remove('hidden');
+                section8.classList.remove('hidden');
+                section9.classList.remove('hidden');
                 updateGoogleLinks(query);
                 updateGoogleSiteSearchLinks(query);
                 updateBingLinks(query);
                 updateYandexLinks(query);
                 updateBaiduLinks(query);
+                updateBraveLinks(query);
+                updateDuckDuckGoLinks(query);
+                updateKagiLinks(query);
+                updateWikipediaLinks(query);
             }
         }
 
@@ -1019,11 +1090,19 @@
             section3.classList.add('hidden');
             section4.classList.add('hidden');
             section5.classList.add('hidden');
+            section6.classList.add('hidden');
+            section7.classList.add('hidden');
+            section8.classList.add('hidden');
+            section9.classList.add('hidden');
             section1.open = false;
             section2.open = false;
             section3.open = false;
             section4.open = false;
             section5.open = false;
+            section6.open = false;
+            section7.open = false;
+            section8.open = false;
+            section9.open = false;
             
             // Reset Google settings
             document.getElementById('location').value = 'Off';
@@ -1390,6 +1469,186 @@
             section.appendChild(searchTypes);
         }
 
+        function updateBraveLinks(query) {
+            const encoded = encodeURIComponent(query);
+            const section = document.getElementById('braveLinksSection');
+            section.innerHTML = '';
+            const links = [
+                { label: 'Regular Brave Search', type: 'search', icon: "images/braveregular.png" }
+            ];
+            const searchTypes = document.createElement('div');
+            searchTypes.className = 'search-types';
+            links.forEach(link => {
+                const typeDiv = document.createElement('div');
+                typeDiv.className = 'search-type';
+                const contentWrapper = document.createElement('div');
+                contentWrapper.style.display = 'flex';
+                contentWrapper.style.flexDirection = 'column';
+                contentWrapper.style.alignItems = 'center';
+                contentWrapper.style.gap = '8px';
+                contentWrapper.style.width = '100%';
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'search-type-icon';
+                const imgLink = document.createElement('a');
+                let url = getBraveUrl(encoded, link.type);
+                imgLink.href = url;
+                imgLink.target = '_blank';
+                imgLink.style.display = 'flex';
+                imgLink.style.alignItems = 'center';
+                imgLink.style.justifyContent = 'center';
+                const img = document.createElement('img');
+                img.src = link.icon;
+                img.alt = link.label;
+                imgLink.appendChild(img);
+                iconDiv.appendChild(imgLink);
+                const linkEl = document.createElement('a');
+                linkEl.href = url;
+                linkEl.target = '_blank';
+                linkEl.className = 'search-type-link';
+                linkEl.textContent = link.label;
+                contentWrapper.appendChild(iconDiv);
+                contentWrapper.appendChild(linkEl);
+                typeDiv.appendChild(contentWrapper);
+                searchTypes.appendChild(typeDiv);
+            });
+            section.appendChild(searchTypes);
+        }
+
+        function updateDuckDuckGoLinks(query) {
+            const encoded = encodeURIComponent(query);
+            const section = document.getElementById('duckduckgoLinksSection');
+            section.innerHTML = '';
+            const links = [
+                { label: 'Regular DuckDuckGo Search', type: 'search', icon: "images/duckduckgoregular.png" }
+            ];
+            const searchTypes = document.createElement('div');
+            searchTypes.className = 'search-types';
+            links.forEach(link => {
+                const typeDiv = document.createElement('div');
+                typeDiv.className = 'search-type';
+                const contentWrapper = document.createElement('div');
+                contentWrapper.style.display = 'flex';
+                contentWrapper.style.flexDirection = 'column';
+                contentWrapper.style.alignItems = 'center';
+                contentWrapper.style.gap = '8px';
+                contentWrapper.style.width = '100%';
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'search-type-icon';
+                const imgLink = document.createElement('a');
+                let url = getDuckDuckGoUrl(encoded, link.type);
+                imgLink.href = url;
+                imgLink.target = '_blank';
+                imgLink.style.display = 'flex';
+                imgLink.style.alignItems = 'center';
+                imgLink.style.justifyContent = 'center';
+                const img = document.createElement('img');
+                img.src = link.icon;
+                img.alt = link.label;
+                imgLink.appendChild(img);
+                iconDiv.appendChild(imgLink);
+                const linkEl = document.createElement('a');
+                linkEl.href = url;
+                linkEl.target = '_blank';
+                linkEl.className = 'search-type-link';
+                linkEl.textContent = link.label;
+                contentWrapper.appendChild(iconDiv);
+                contentWrapper.appendChild(linkEl);
+                typeDiv.appendChild(contentWrapper);
+                searchTypes.appendChild(typeDiv);
+            });
+            section.appendChild(searchTypes);
+        }
+
+        function updateKagiLinks(query) {
+            const encoded = encodeURIComponent(query);
+            const section = document.getElementById('kagiLinksSection');
+            section.innerHTML = '';
+            const links = [
+                { label: 'Regular Kagi Search', type: 'search', icon: "images/kagiregular.png" }
+            ];
+            const searchTypes = document.createElement('div');
+            searchTypes.className = 'search-types';
+            links.forEach(link => {
+                const typeDiv = document.createElement('div');
+                typeDiv.className = 'search-type';
+                const contentWrapper = document.createElement('div');
+                contentWrapper.style.display = 'flex';
+                contentWrapper.style.flexDirection = 'column';
+                contentWrapper.style.alignItems = 'center';
+                contentWrapper.style.gap = '8px';
+                contentWrapper.style.width = '100%';
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'search-type-icon';
+                const imgLink = document.createElement('a');
+                let url = getKagiUrl(encoded, link.type);
+                imgLink.href = url;
+                imgLink.target = '_blank';
+                imgLink.style.display = 'flex';
+                imgLink.style.alignItems = 'center';
+                imgLink.style.justifyContent = 'center';
+                const img = document.createElement('img');
+                img.src = link.icon;
+                img.alt = link.label;
+                imgLink.appendChild(img);
+                iconDiv.appendChild(imgLink);
+                const linkEl = document.createElement('a');
+                linkEl.href = url;
+                linkEl.target = '_blank';
+                linkEl.className = 'search-type-link';
+                linkEl.textContent = link.label;
+                contentWrapper.appendChild(iconDiv);
+                contentWrapper.appendChild(linkEl);
+                typeDiv.appendChild(contentWrapper);
+                searchTypes.appendChild(typeDiv);
+            });
+            section.appendChild(searchTypes);
+        }
+
+        function updateWikipediaLinks(query) {
+            const encoded = encodeURIComponent(query);
+            const section = document.getElementById('wikipediaLinksSection');
+            section.innerHTML = '';
+            const links = [
+                { label: 'Regular Wikipedia Search', type: 'search', icon: "images/Wikipediaregular.png" }
+            ];
+            const searchTypes = document.createElement('div');
+            searchTypes.className = 'search-types';
+            links.forEach(link => {
+                const typeDiv = document.createElement('div');
+                typeDiv.className = 'search-type';
+                const contentWrapper = document.createElement('div');
+                contentWrapper.style.display = 'flex';
+                contentWrapper.style.flexDirection = 'column';
+                contentWrapper.style.alignItems = 'center';
+                contentWrapper.style.gap = '8px';
+                contentWrapper.style.width = '100%';
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'search-type-icon';
+                const imgLink = document.createElement('a');
+                let url = getWikipediaUrl(encoded, link.type);
+                imgLink.href = url;
+                imgLink.target = '_blank';
+                imgLink.style.display = 'flex';
+                imgLink.style.alignItems = 'center';
+                imgLink.style.justifyContent = 'center';
+                const img = document.createElement('img');
+                img.src = link.icon;
+                img.alt = link.label;
+                imgLink.appendChild(img);
+                iconDiv.appendChild(imgLink);
+                const linkEl = document.createElement('a');
+                linkEl.href = url;
+                linkEl.target = '_blank';
+                linkEl.className = 'search-type-link';
+                linkEl.textContent = link.label;
+                contentWrapper.appendChild(iconDiv);
+                contentWrapper.appendChild(linkEl);
+                typeDiv.appendChild(contentWrapper);
+                searchTypes.appendChild(typeDiv);
+            });
+            section.appendChild(searchTypes);
+        }
+
         function updateBaiduLinks(query) {
             const encoded = encodeURIComponent(query);
             const section = document.getElementById('baiduLinksSection');
@@ -1533,6 +1792,30 @@
             if (time === 'Past 2 weeks') return '&within=1';
             if (time === 'Past month') return '&within=2';
             return '';
+        }
+
+        function getBraveUrl(encoded, type) {
+            if (type === 'search') {
+                return `https://search.brave.com/search?q=${encoded}`;
+            }
+        }
+
+        function getDuckDuckGoUrl(encoded, type) {
+            if (type === 'search') {
+                return `https://duckduckgo.com/?q=${encoded}`;
+            }
+        }
+
+        function getKagiUrl(encoded, type) {
+            if (type === 'search') {
+                return `https://kagi.com/search?q=${encoded}`;
+            }
+        }
+
+        function getWikipediaUrl(encoded, type) {
+            if (type === 'search') {
+                return `https://en.wikipedia.org/w/index.php?search=${encoded}&title=Special:Search`;
+            }
         }
 
         function getBaiduUrl(encoded, type) {
